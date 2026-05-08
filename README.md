@@ -75,7 +75,7 @@ Contraintes actuelles:
 - `std::atan2(dy, dx)` donne l'angle du vecteur vers la cible. Contrairement a `atan(dy / dx)`, `atan2` gere correctement les quatre quadrants et le cas `dx == 0`.
 - L'angle cible et l'ecart sont normalises autour de `[-180, 180]` pour eviter les sauts quand la cible passe de `179 degres` a `-179 degres`.
 - La rotation appliquee par frame est bornee par `rotationSpeed * deltaTime`, donc la tour pivote progressivement au lieu de s'aligner instantanement.
-- Sans texture, le rendu dessine un canon oriente avec `SDL_RenderDrawLine`; sa longueur est proportionnelle a la portee de la tour. Avec une texture, `getFacingAngleDegrees()` peut etre passe a `SDL_RenderCopyEx`.
+- Sans texture, le rendu dessine un canon oriente avec `SDL_RenderDrawLine`; sa longueur est proportionnelle a la portee de la tour. Avec une texture, `getDirectionTour()` peut etre passe a `SDL_RenderCopyEx`.
 
 ## Placement des tours
 
@@ -111,7 +111,7 @@ Contraintes actuelles:
 - `FreezingTower` applique `appliquerRalentissement(0.55f, 1.2f)` sur sa cible: la vitesse est reduite pendant une courte duree, puis restauree automatiquement dans `Enemy::update()`.
 - Le ciblage intelligent est porte par `Tower`: `TargetingMode::Nearest` choisit l'ennemi le plus proche, `TargetingMode::Strongest` choisit celui qui a le plus de PV.
 - Un clic sur une tour la selectionne; un second clic sur la meme tour alterne le mode de ciblage entre `NEAR` et `STRONG`.
-- Les upgrades sont progressifs: chaque niveau augmente degats, portee et vitesse d'attaque. `Tower::getUpgradeCost()` calcule un cout croissant selon le niveau.
+- Les upgrades sont progressifs: chaque niveau augmente degats, portee et vitesse d'attaque. `Tower::getPrixUpgrade()` calcule un cout croissant selon le niveau.
 - L'interface affiche le type de tour selectionne, le niveau et le mode de ciblage d'une tour selectionnee, le niveau au-dessus de chaque tour, et `NOT ENOUGH MONEY` quand l'achat ou l'upgrade est impossible.
 - Les projectiles sont desactives apres impact ou si leur cible disparait; `Game::nettoyerProjectilesInactifs()` les retire proprement du vector.
 

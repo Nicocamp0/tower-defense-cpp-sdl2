@@ -25,6 +25,6 @@ void BasicTower::update(
     }
 
     tirerProjectile(projectiles, cible, 10.0f);
-    addExperience(2);
+    addXp(2);
     resetCooldown();
 }

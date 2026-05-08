@@ -29,6 +29,6 @@ void SniperTower::update(
     }
 
     tirerProjectile(projectiles, cible, 6.0f);
-    addExperience(3);
+    addXp(3);
     resetCooldown();
 }

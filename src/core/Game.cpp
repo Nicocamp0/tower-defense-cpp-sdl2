@@ -97,10 +97,7 @@ constexpr int SHOP_CASE_LARGEUR = SHOP_LARGEUR - (2 * SHOP_CASE_OFFSET_X);
 constexpr int SHOP_CASE_HAUTEUR = 30;
 constexpr int SHOP_CASE_ESPACEMENT_Y = 6;
 constexpr int NOMBRE_TOURS_SHOP = 5;
-constexpr int SHOP_INFO_OFFSET_Y = SHOP_CASE_OFFSET_Y
-                                   + (NOMBRE_TOURS_SHOP * SHOP_CASE_HAUTEUR)
-                                   + ((NOMBRE_TOURS_SHOP - 1) * SHOP_CASE_ESPACEMENT_Y)
-                                   + 14;
+constexpr int SHOP_INFO_OFFSET_Y = SHOP_CASE_OFFSET_Y+ (NOMBRE_TOURS_SHOP * SHOP_CASE_HAUTEUR)+ ((NOMBRE_TOURS_SHOP - 1) * SHOP_CASE_ESPACEMENT_Y)+ 14;
 constexpr int SHOP_BOUTON_UPGRADE_OFFSET_Y = SHOP_INFO_OFFSET_Y + 38;
 constexpr int SHOP_BOUTON_UPGRADE_HAUTEUR = 28;
 // Configuration des niveaux
@@ -640,15 +637,7 @@ int largeurCompteurKillsPixel(int kills, int objectif, int echelle) {
     const int largeurKills = largeurNombre7Segments(kills, echelle);
     const int largeurObjectif = largeurNombre7Segments(objectif, echelle);
 
-    return largeurLabel
-           + espace
-           + largeurDeuxPoints
-           + espace
-           + largeurKills
-           + espace
-           + largeurSlash
-           + espace
-           + largeurObjectif;
+    return largeurLabel+ espace + largeurDeuxPoints + espace+largeurKills+ espace+largeurSlash+ espace+largeurObjectif;
 }
 
 void dessinerCompteurKills(SDL_Renderer* renderer, int kills, int objectif, int x, int y, int echelle) {
@@ -805,18 +794,12 @@ void dessinerTextePixel(SDL_Renderer* renderer, const std::string& texte, int x,
         for (int ligne = 0; ligne < static_cast<int>(motif.size()); ++ligne) {
             const char* ligneMotif = motif[static_cast<std::size_t>(ligne)];
             for (int colonne = 0; ligneMotif[colonne] != '\0'; ++colonne) {
-                if (ligneMotif[colonne] == '1') {
-                    dessinerRectanglePlein(
-                        renderer,
-                        curseurX + (colonne * echelle),
-                        y + (ligne * echelle),
-                        echelle,
-                        echelle,
-                        couleur);
+                if (ligneMotif[colonne] == '1') {dessinerRectanglePlein(renderer,curseurX + (colonne * echelle),y + (ligne * echelle),
+                        echelle,echelle,couleur);
                 }
             }
+        //juste après avoir dessine une lettre, on ajoute un espace égal à l'échelle pour séparer les lettres entre elles.
         }
-
         curseurX += (caractere == ' ' ? 4 : 6) * echelle;
     }
 }
@@ -828,7 +811,6 @@ bool Game::initialize(const std::string& title, int width, int height) {
         std::cerr << "SDL_Init failed: " << SDL_GetError() << '\n';
         return false;
     }
-
     window_.reset(SDL_CreateWindow(
         title.c_str(),
         SDL_WINDOWPOS_CENTERED,
@@ -977,7 +959,7 @@ bool Game::processEvents() {
                 if (pointDansRectangle(event.button.x, event.button.y, boutonUpgrade)) {
                     const std::size_t indexSelectionne = static_cast<std::size_t>(selectedTowerIndex_);
                     if (indexSelectionne < towers_.size() && towers_[indexSelectionne]) {
-                        const int coutUpgrade = towers_[indexSelectionne]->getUpgradeCost();
+                        const int coutUpgrade = towers_[indexSelectionne]->getPrixUpgrade();
                         if (money_ >= coutUpgrade) {
                             towers_[indexSelectionne]->upgrade();
                             money_ -= coutUpgrade;
@@ -992,19 +974,15 @@ bool Game::processEvents() {
             //clic sur tour deja placer affiche niveau et prix pour nouvelle upgrade 
             const int indexTourCliquee = indexTourDepuisPointEcran(event.button.x, event.button.y);
             if (indexTourCliquee >= 0) {
-                if (indexTourCliquee == selectedTowerIndex_
-                    && static_cast<std::size_t>(indexTourCliquee) < towers_.size()
+                if (indexTourCliquee == selectedTowerIndex_&& static_cast<std::size_t>(indexTourCliquee) < towers_.size()
                     && towers_[static_cast<std::size_t>(indexTourCliquee)]) {
                     towers_[static_cast<std::size_t>(indexTourCliquee)]->cycleTargetingMode();
-                    afficherMessageStatut(
-                        std::string("TARGET ")
-                        + towers_[static_cast<std::size_t>(indexTourCliquee)]->getTargetingModeLabel());
+                    afficherMessageStatut(std::string("TARGET ")+ towers_[static_cast<std::size_t>(indexTourCliquee)]->getTargetingModeLabel());
                 } else {
                     selectedTowerIndex_ = indexTourCliquee;
                 }
                 continue;
             }
-
             selectedTowerIndex_ = -1;
         }
     }
@@ -1178,10 +1156,8 @@ void Game::loadLevel(int level) {
         LignecarteSelec_ = 0;
     }
 
-    std::cout << "Niveau " << currentLevel_
-              << " charge (" << enemiesToKillObjective_
-              << " kills en " << static_cast<int>(levelTimerSeconds_)
-              << " secondes). Premiere vague automatique au demarrage.\n";
+    std::cout << "Niveau " << currentLevel_<< " charge (" << enemiesToKillObjective_<< " kills en " << static_cast<int>(levelTimerSeconds_)
+    << " secondes). Premiere vague automatique au demarrage.\n";
 }
 /*
 update est la fonction principale de mise à jour du jeu qui est appelée à 
@@ -1252,8 +1228,7 @@ void Game::mettreAJourVagues(float deltaTime) {
         if (enemiesToSpawn_ == 0 && enemies_.empty()) {
             waveEnCours_ = false;
             waveTimer_ = 0.0f;
-            std::cout << "Wave Complete - prochaine vague automatique dans "
-                      << static_cast<int>(timeBetweenWaves_) << " secondes.\n";
+            std::cout << "Wave Complete - prochaine vague automatique dans "<< static_cast<int>(timeBetweenWaves_) << " secondes.\n";
         }
         return;
     }
@@ -1311,20 +1286,13 @@ erase pour les retirer de la liste des projectiles du jeu.
 */
 void Game::nettoyerProjectilesInactifs() {
     projectiles_.erase(
-        std::remove_if(
-            projectiles_.begin(),
-            projectiles_.end(),
-            [](const std::unique_ptr<Projectile>& projectile) {
-                return !projectile || !projectile->estActif();
-            }),
+        std::remove_if(projectiles_.begin(),projectiles_.end(),[](const std::unique_ptr<Projectile>& projectile) {return !projectile || !projectile->estActif();}),
         projectiles_.end());
 }
 
 void Game::nettoyerEnnemisMortsEtRecompenses() {
     enemies_.erase(
-        std::remove_if(
-            enemies_.begin(),
-            enemies_.end(),
+        std::remove_if(enemies_.begin(),enemies_.end(),
             [this](const std::shared_ptr<Enemy>& enemy) {
                 if (!enemy) {
                     return true;
@@ -1340,8 +1308,7 @@ void Game::nettoyerEnnemisMortsEtRecompenses() {
                     enemy->marquerRecompenseDonnee();
                 }
 
-                return true;
-            }),
+                return true;}),
         enemies_.end());
 }
 
@@ -1457,11 +1424,7 @@ std::array<SDL_Rect, NOMBRE_TOURS_SHOP> Game::calculerCasesAchatTours() const {
 
     for (std::size_t i = 0; i < cases.size(); ++i) {
         const int y = zoneShop.y + SHOP_CASE_OFFSET_Y + static_cast<int>(i) * (SHOP_CASE_HAUTEUR + SHOP_CASE_ESPACEMENT_Y);
-        cases[i] = SDL_Rect{
-            zoneShop.x + SHOP_CASE_OFFSET_X,
-            y,
-            SHOP_CASE_LARGEUR,
-            SHOP_CASE_HAUTEUR};
+        cases[i] = SDL_Rect{zoneShop.x + SHOP_CASE_OFFSET_X,y,SHOP_CASE_LARGEUR,SHOP_CASE_HAUTEUR};
     }
 
     return cases;
@@ -1503,7 +1466,6 @@ bool Game::convertirSourisEnCase(int sourisX, int sourisY, int& colonne, int& li
     if (colonne < 0 || ligne < 0 || colonne >= nbColonnes || ligne >= nbLignes) {
         return false;
     }
-
     return true;
 }
 
@@ -1524,7 +1486,6 @@ bool Game::caseBuildableLibre(int colonne, int ligne) const {
 
     const float centreX = (static_cast<float>(colonne) + 0.5f) * static_cast<float>(TAILLE_CASE);
     const float centreY = (static_cast<float>(ligne) + 0.5f) * static_cast<float>(TAILLE_CASE);
-
     const bool dejaOccupe = std::any_of(
         towers_.begin(),
         towers_.end(),
@@ -1564,12 +1525,10 @@ int Game::indexTourDepuisPointEcran(int sourisX, int sourisY) const {
             origineY + static_cast<int>(tower->getY()) - (TAILLE_TOUR / 2),
             TAILLE_TOUR,
             TAILLE_TOUR};
-
         if (pointDansRectangle(sourisX, sourisY, zoneTour)) {
             return static_cast<int>(i);
         }
     }
-
     return -1;
 }
 
@@ -1629,7 +1588,7 @@ void Game::PlacementTrouClavier() {
         selectedTowerIndex_ = indexTour;
         const std::size_t indexSelectionne = static_cast<std::size_t>(selectedTowerIndex_);
         if (indexSelectionne < towers_.size() && towers_[indexSelectionne]) {
-            const int coutUpgrade = towers_[indexSelectionne]->getUpgradeCost();
+            const int coutUpgrade = towers_[indexSelectionne]->getPrixUpgrade();
             if (money_ >= coutUpgrade) {
                 towers_[indexSelectionne]->upgrade();
                 money_ -= coutUpgrade;
@@ -1666,7 +1625,7 @@ void Game::PlacementTrouClavier() {
 }
 
 
-
+//render est la fonction responsable de l'affichage de tous les éléments du jeu à l'écran.
 void Game::render() {
     SDL_SetRenderDrawColor(renderer_.get(), 10, 10, 16, 255);
     SDL_RenderClear(renderer_.get());
@@ -1709,21 +1668,20 @@ void Game::renderGrilleEtSelection(int origineX, int origineY, int nbColonnes, i
         for (int colonne = 0; colonne < nbColonnes; ++colonne) {
             const TileType type = map_.at(static_cast<std::size_t>(colonne), static_cast<std::size_t>(ligne)).getType();
             const SDL_Color couleur = couleurPourType(type);
-
             SDL_Rect caseGrille{
                 origineX + (colonne * TAILLE_CASE),
                 origineY + (ligne * TAILLE_CASE),
                 TAILLE_CASE,
                 TAILLE_CASE};
 
+
+
             SDL_SetRenderDrawColor(renderer_.get(), couleur.r, couleur.g, couleur.b, couleur.a);
             SDL_RenderFillRect(renderer_.get(), &caseGrille);
-
             SDL_SetRenderDrawColor(renderer_.get(), 85, 85, 110, 255);
             SDL_RenderDrawRect(renderer_.get(), &caseGrille);
         }
     }
-
     SDL_Rect caseCurseur{
         origineX + (ColonnecarteSelec_ * TAILLE_CASE),
         origineY + (LignecarteSelec_ * TAILLE_CASE),
@@ -1737,24 +1695,19 @@ void Game::renderPreviewPlacement(int origineX, int origineY) {
     if (!modePlacementTour_ || !sourisConnue_) {
         return;
     }
-
     int colonneCible = 0;
     int ligneCible = 0;
     if (!convertirSourisEnCase(sourisX_, sourisY_, colonneCible, ligneCible)) {
         return;
     }
-
     const TowerShopEntry* configTourSelectionnee = trouverConfigTour(selectedTowerType_);
     const int coutTourSelectionnee = (configTourSelectionnee != nullptr) ? configTourSelectionnee->cost : std::numeric_limits<int>::max();
-    const bool placementValide = (configTourSelectionnee != nullptr)
-                                 && (money_ >= coutTourSelectionnee)
-                                 && caseBuildableLibre(colonneCible, ligneCible);
+    const bool placementValide = (configTourSelectionnee != nullptr)&& (money_ >= coutTourSelectionnee)&& caseBuildableLibre(colonneCible, ligneCible);
     SDL_Rect zonePlacement{
         origineX + (colonneCible * TAILLE_CASE),
         origineY + (ligneCible * TAILLE_CASE),
         TAILLE_CASE,
         TAILLE_CASE};
-
     const SDL_Color couleurPreview = placementValide ? SDL_Color{52, 199, 89, 110} : SDL_Color{255, 69, 58, 120};
     const SDL_Color couleurContour = placementValide ? SDL_Color{210, 255, 223, 220} : SDL_Color{255, 210, 210, 220};
 
@@ -1814,7 +1767,7 @@ void Game::renderTours(int origineX, int origineY) {
             1,
             SDL_Color{247, 223, 95, 255});
 
-        const float angleTour = tower->getFacingAngleDegrees() * DEGRES_VERS_RADIANS;
+        const float angleTour = tower->getDirectionTour() * DEGRES_VERS_RADIANS;
         const float directionX = std::cos(angleTour);
         const float directionY = std::sin(angleTour);
         const float longueurCanon = std::clamp(
@@ -1825,7 +1778,7 @@ void Game::renderTours(int origineX, int origineY) {
         const int canonY = centreTourY + static_cast<int>(std::round(directionY * longueurCanon));
         const float normaleX = -directionY;
         const float normaleY = directionX;
-        SDL_SetRenderDrawColor(renderer_.get(), 242, 247, 255, 255);
+        SDL_SetRenderDrawColor(renderer_.get(), 50, 50, 50, 255);
         for (int offset = -1; offset <= 1; ++offset) {
             const int departX = centreTourX + static_cast<int>(std::round(normaleX * static_cast<float>(offset)));
             const int departY = centreTourY + static_cast<int>(std::round(normaleY * static_cast<float>(offset)));
@@ -1835,7 +1788,7 @@ void Game::renderTours(int origineX, int origineY) {
         }
 
         if (static_cast<int>(i) == selectedTowerIndex_) {
-            SDL_SetRenderDrawColor(renderer_.get(), 250, 232, 145, 255);
+            SDL_SetRenderDrawColor(renderer_.get(), 255, 255, 255, 255);
             SDL_Rect cadreSelection{
                 rectangleTour.x - 2,
                 rectangleTour.y - 2,
@@ -1868,7 +1821,7 @@ void Game::renderEnnemis(int origineX, int origineY) {
 
             const int centreEnnemiX = origineX + static_cast<int>(enemy->getX());
             const int centreEnnemiY = origineY + static_cast<int>(enemy->getY());
-            const float angleEnnemi = enemy->getFacingAngleDegrees() * DEGRES_VERS_RADIANS;
+            const float angleEnnemi = enemy->getDirectionTour() * DEGRES_VERS_RADIANS;
             const int longueurDirection = (TAILLE_ENNEMI / 2) + 3;
             const int nezX = centreEnnemiX + static_cast<int>(std::cos(angleEnnemi) * static_cast<float>(longueurDirection));
             const int nezY = centreEnnemiY + static_cast<int>(std::sin(angleEnnemi) * static_cast<float>(longueurDirection));
@@ -2087,7 +2040,7 @@ void Game::renderShop(const SDL_Rect& zoneShop) {
     int coutUpgrade = 0;
     if (selectionTourValide) {
         const std::size_t indexSelectionne = static_cast<std::size_t>(selectedTowerIndex_);
-        coutUpgrade = towers_[indexSelectionne]->getUpgradeCost();
+        coutUpgrade = towers_[indexSelectionne]->getPrixUpgrade();
 
         dessinerTextePixel(renderer_.get(), "LEVEL", zoneShop.x + SHOP_CASE_OFFSET_X, infoY, 1, SDL_Color{205, 214, 232, 255});
         const int levelTour = towers_[indexSelectionne]->getLevel();
@@ -2095,8 +2048,8 @@ void Game::renderShop(const SDL_Rect& zoneShop) {
 
         const int xpY = infoY + 12;
         dessinerTextePixel(renderer_.get(), "XP", zoneShop.x + SHOP_CASE_OFFSET_X, xpY, 1, SDL_Color{205, 214, 232, 255});
-        const int xpTour = towers_[indexSelectionne]->getExperience();
-        const int xpPalier = towers_[indexSelectionne]->getExperienceToNextLevel();
+        const int xpTour = towers_[indexSelectionne]->getXp();
+        const int xpPalier = towers_[indexSelectionne]->getXpProchainLevel();
         const int xpValeurX = zoneShop.x + SHOP_CASE_OFFSET_X + 24;
         dessinerNombre(renderer_.get(), xpTour, xpValeurX, xpY - 1, 1, SDL_Color{205, 233, 255, 255});
         const int slashX = xpValeurX + largeurNombre7Segments(xpTour, 1) + 2;

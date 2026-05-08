@@ -48,14 +48,14 @@ public:
      float getRotationSpeed() const noexcept;
      float getProjectileSpeed() const noexcept;
      int getLevel() const noexcept;
-     int getExperience() const noexcept;
-     int getExperienceToNextLevel() const noexcept;
-     float getFacingAngleDegrees() const noexcept;
-     int getUpgradeCost() const noexcept;
+     int getXp() const noexcept;
+     int getXpProchainLevel() const noexcept;
+     float getDirectionTour() const noexcept;
+     int getPrixUpgrade() const noexcept;
      TargetingMode getTargetingMode() const noexcept;
      const char* getTargetingModeLabel() const noexcept;
     void cycleTargetingMode() noexcept;
-    void addExperience(int amount) noexcept;
+    void addXp(int amount) noexcept;
     virtual void upgrade();
 
 protected:
@@ -83,16 +83,16 @@ private:
     // tps  depuis derniere attaque.
     float tempsDepuisDerniereAttaque_ = 0.0f;
     int level_ = 1;
-    int experience_ = 0;
-    int experienceToNextLevel_ = 40;
+    int Xp_ = 0;
+    int XpProchainLevel_ = 40;
     // Angle courant de la tour, en degres. SDL_RenderCopyEx attend aussi des degres.
     float angle_ = 0.0f;
     TargetingMode targetingMode_ = TargetingMode::Nearest;
 
      float intervalleAttaqueSecondes() const noexcept;
     void appliquerBonusNiveau(float multiplicateurDegats, float multiplicateurPortee, float multiplicateurAttackSpeed, float multiplicateurProjectileSpeed) noexcept;
-    void appliquerBonusPalierSiNecessaire() noexcept;
-    static bool estPalierMajeur(int level) noexcept;
+    void appliquerBonusPalier() noexcept;
+    static bool estPalier(int level) noexcept;
     static float normaliserAngle(float angleDegrees) noexcept;
     static float differenceAngleSignee(float fromDegrees, float toDegrees) noexcept;
 };

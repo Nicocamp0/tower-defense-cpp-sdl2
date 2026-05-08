@@ -48,7 +48,7 @@ public:
      bool estVivant() const noexcept;
      bool estEnExplosion() const noexcept;
      bool estMort() const noexcept;
-     float getFacingAngleDegrees() const noexcept;
+     float getDirectionTour() const noexcept;
      float getExplosionTimer() const noexcept;
      bool explosionTerminee() const noexcept;
      bool estRecompenseDonnee() const noexcept;

@@ -27,6 +27,6 @@ void CannonTower::update(
     }
 
     tirerProjectile(projectiles, cible, 14.0f);
-    addExperience(2);
+    addXp(2);
     resetCooldown();
 }

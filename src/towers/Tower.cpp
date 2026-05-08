@@ -83,19 +83,19 @@ int Tower::getLevel() const noexcept {
     return level_;
 }
 
-int Tower::getExperience() const noexcept {
-    return experience_;
+int Tower::getXp() const noexcept {
+    return Xp_;
 }
 
-int Tower::getExperienceToNextLevel() const noexcept {
-    return experienceToNextLevel_;
+int Tower::getXpProchainLevel() const noexcept {
+    return XpProchainLevel_;
 }
 
-float Tower::getFacingAngleDegrees() const noexcept {
+float Tower::getDirectionTour() const noexcept {
     return angle_;
 }
 
-int Tower::getUpgradeCost() const noexcept {
+int Tower::getPrixUpgrade() const noexcept {
     const float cout = static_cast<float>(COUT_UPGRADE_BASE)
                        * std::pow(MULTIPLICATEUR_COUT_UPGRADE, static_cast<float>(std::max(0, level_ - 1)));
     return std::max(COUT_UPGRADE_BASE, static_cast<int>(std::round(cout)));
@@ -122,25 +122,25 @@ void Tower::cycleTargetingMode() noexcept {
                          : TargetingMode::Nearest;
 }
 
-void Tower::addExperience(int amount) noexcept {
+void Tower::addXp(int amount) noexcept {
     if (amount <= 0) {
         return;
     }
 
-    experience_ += amount;
-    while (experience_ >= experienceToNextLevel_) {
-        experience_ -= experienceToNextLevel_;
-        experienceToNextLevel_ = std::max(20, static_cast<int>(std::round(static_cast<float>(experienceToNextLevel_) * 1.35f)));
+    Xp_ += amount;
+    while (Xp_ >= XpProchainLevel_) {
+        Xp_ -= XpProchainLevel_;
+        XpProchainLevel_ = std::max(20, static_cast<int>(std::round(static_cast<float>(XpProchainLevel_) * 1.35f)));
         ++level_;
         appliquerBonusNiveau(1.10f, 1.10f, 1.10f, 1.06f);
-        appliquerBonusPalierSiNecessaire();
+        appliquerBonusPalier();
     }
 }
 
 void Tower::upgrade() {
     ++level_;
     appliquerBonusNiveau(1.10f, 1.10f, 1.10f, 1.06f);
-    appliquerBonusPalierSiNecessaire();
+    appliquerBonusPalier();
 }
 
 bool Tower::peutCibler(const Enemy& enemy) const noexcept {
@@ -267,15 +267,15 @@ void Tower::appliquerBonusNiveau(
     stats_.projectileSpeed = std::max(1.0f, stats_.projectileSpeed * multiplicateurProjectileSpeed);
 }
 
-void Tower::appliquerBonusPalierSiNecessaire() noexcept {
-    if (!estPalierMajeur(level_)) {
+void Tower::appliquerBonusPalier() noexcept {
+    if (!estPalier(level_)) {
         return;
     }
 
     appliquerBonusNiveau(1.25f, 1.10f, 1.12f, 1.12f);
 }
 
-bool Tower::estPalierMajeur(int level) noexcept {
+bool Tower::estPalier(int level) noexcept {
     return level >= 4 && ((level - 4) % 3 == 0);
 }
 

@@ -31,7 +31,7 @@ void AntiairTower::update(
     }
 
     tirerProjectile(projectiles, cible, 8.0f);
-    addExperience(2);
+    addXp(2);
     resetCooldown();
 }
 

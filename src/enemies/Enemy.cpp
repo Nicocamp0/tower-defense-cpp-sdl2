@@ -225,7 +225,7 @@ bool Enemy::estMort() const noexcept {
     return state_ == EnemyState::Dead;
 }
 
-float Enemy::getFacingAngleDegrees() const noexcept {
+float Enemy::getDirectionTour() const noexcept {
     return facingAngleDegrees_;
 }
 

@@ -29,6 +29,6 @@ void FreezingTower::update(
 
     cible->subirDegats(getDamage());
     cible->appliquerRalentissement(0.55f, 1.2f);
-    addExperience(2);
+    addXp(2);
     resetCooldown();
 }
