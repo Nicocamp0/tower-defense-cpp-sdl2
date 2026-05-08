@@ -72,13 +72,13 @@ private:
     void PlacementTrouSouris(int sourisX, int sourisY);
     void PlacementTrouClavier();
     int caseContientTour(int colonne, int ligne) const;
-    [[nodiscard]] SDL_Rect calculerZoneShop() const;
-    [[nodiscard]] std::array<SDL_Rect, 5> calculerCasesAchatTours() const;
-    [[nodiscard]] SDL_Rect calculerBoutonUpgrade() const;
-    [[nodiscard]] bool pointDansRectangle(int x, int y, const SDL_Rect& rectangle) const;
-    [[nodiscard]] bool convertirSourisEnCase(int sourisX, int sourisY, int& colonne, int& ligne) const;
-    [[nodiscard]] bool caseBuildableLibre(int colonne, int ligne) const;
-    [[nodiscard]] int indexTourDepuisPointEcran(int sourisX, int sourisY) const;
+     SDL_Rect calculerZoneShop() const;
+     std::array<SDL_Rect, 5> calculerCasesAchatTours() const;
+     SDL_Rect calculerBoutonUpgrade() const;
+     bool pointDansRectangle(int x, int y, const SDL_Rect& rectangle) const;
+     bool convertirSourisEnCase(int sourisX, int sourisY, int& colonne, int& ligne) const;
+     bool caseBuildableLibre(int colonne, int ligne) const;
+     int indexTourDepuisPointEcran(int sourisX, int sourisY) const;
 
     WindowPtr window_{};
     RendererPtr renderer_{};

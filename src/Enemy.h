@@ -32,32 +32,32 @@ public:
     void subirDegats(int degats) noexcept;
     virtual void renderAlive(SDL_Renderer* renderer, int x, int y, int taille) const = 0;
 
-    [[nodiscard]] float getX() const noexcept;
-    [[nodiscard]] float getY() const noexcept;
-    [[nodiscard]] float getVitesse() const noexcept;
-    [[nodiscard]] int getPointsDeVie() const noexcept;
-    [[nodiscard]] int getPointsDeVieMax() const noexcept;
-    [[nodiscard]] int getReward() const noexcept;
-    [[nodiscard]] bool estVolant() const noexcept;
-    [[nodiscard]] float getDamageTakenMultiplier() const noexcept;
-    [[nodiscard]] float getRatioVie() const noexcept;
-    [[nodiscard]] EnemyState getState() const noexcept;
-    [[nodiscard]] std::size_t getIndexChemin() const noexcept;
-    [[nodiscard]] bool estActif() const noexcept;
-    [[nodiscard]] bool estArrive() const noexcept;
-    [[nodiscard]] bool estVivant() const noexcept;
-    [[nodiscard]] bool estEnExplosion() const noexcept;
-    [[nodiscard]] bool estMort() const noexcept;
-    [[nodiscard]] float getExplosionTimer() const noexcept;
-    [[nodiscard]] bool explosionTerminee() const noexcept;
-    [[nodiscard]] bool estRecompenseDonnee() const noexcept;
+     float getX() const noexcept;
+     float getY() const noexcept;
+     float getVitesse() const noexcept;
+     int getPointsDeVie() const noexcept;
+     int getPointsDeVieMax() const noexcept;
+     int getReward() const noexcept;
+     bool estVolant() const noexcept;
+     float getDamageTakenMultiplier() const noexcept;
+     float getRatioVie() const noexcept;
+     EnemyState getState() const noexcept;
+     std::size_t getIndexChemin() const noexcept;
+     bool estActif() const noexcept;
+     bool estArrive() const noexcept;
+     bool estVivant() const noexcept;
+     bool estEnExplosion() const noexcept;
+     bool estMort() const noexcept;
+     float getExplosionTimer() const noexcept;
+     bool explosionTerminee() const noexcept;
+     bool estRecompenseDonnee() const noexcept;
     void marquerRecompenseDonnee() noexcept;
     void marquerCommeMort() noexcept;
     void appliquerRalentissement(float multiplicateurVitesse, float dureeSecondes) noexcept;
 
 protected:
-    [[nodiscard]] static float centreCaseX(int colonne, int tailleCase) noexcept;
-    [[nodiscard]] static float centreCaseY(int ligne, int tailleCase) noexcept;
+     static float centreCaseX(int colonne, int tailleCase) noexcept;
+     static float centreCaseY(int ligne, int tailleCase) noexcept;
 
 private:
     float x_ = 0.0f;

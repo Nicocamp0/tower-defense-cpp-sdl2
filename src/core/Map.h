@@ -22,9 +22,9 @@ public:
     Map() = default;
     Map(std::size_t largeur, std::size_t hauteur, TileType typeInitial = TileType::Wall);
 
-    [[nodiscard]] std::size_t getLargeur() const noexcept;
-    [[nodiscard]] std::size_t getHauteur() const noexcept;
-    [[nodiscard]] bool estDansLesBornes(std::size_t x, std::size_t y) const noexcept;
+     std::size_t getLargeur() const noexcept;
+     std::size_t getHauteur() const noexcept;
+     bool estDansLesBornes(std::size_t x, std::size_t y) const noexcept;
 
     //attention je lève std::out_of_range si x/y sont invalides .
     Tile& at(std::size_t x, std::size_t y);
@@ -37,11 +37,11 @@ public:
     bool chargerTxt(const std::string& fichier);
 
     //retour vecteur vide si pas de chemin trouve
-    [[nodiscard]] std::vector<GridPosition> extraireChemin() const;
-    [[nodiscard]] bool hasStartAndEnd() const noexcept;
-    [[nodiscard]] GridPosition getStartPosition() const noexcept;
-    [[nodiscard]] GridPosition getEndPosition() const noexcept;
-    [[nodiscard]] const std::vector<GridPosition>& getBuildablePositions() const noexcept;
+     std::vector<GridPosition> extraireChemin() const;
+     bool hasStartAndEnd() const noexcept;
+     GridPosition getStartPosition() const noexcept;
+     GridPosition getEndPosition() const noexcept;
+     const std::vector<GridPosition>& getBuildablePositions() const noexcept;
 
 private:
     std::vector<std::vector<Tile>> tiles_{};

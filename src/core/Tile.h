@@ -14,7 +14,7 @@ public:
     Tile() = default;
     explicit Tile(TileType type);
 
-    [[nodiscard]] TileType getType() const noexcept;
+     TileType getType() const noexcept;
     void setType(TileType type) noexcept;
 
 private:

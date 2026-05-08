@@ -39,21 +39,21 @@ public:
         std::vector<std::shared_ptr<Enemy>>& enemies,
         std::vector<std::unique_ptr<Projectile>>& projectiles) = 0;
 
-    [[nodiscard]] float getX() const noexcept;
-    [[nodiscard]] float getY() const noexcept;
-    [[nodiscard]] const TowerStats& getStats() const noexcept;
-    [[nodiscard]] float getRange() const noexcept;
-    [[nodiscard]] int getDamage() const noexcept;
-    [[nodiscard]] float getAttackSpeed() const noexcept;
-    [[nodiscard]] float getRotationSpeed() const noexcept;
-    [[nodiscard]] float getProjectileSpeed() const noexcept;
-    [[nodiscard]] int getLevel() const noexcept;
-    [[nodiscard]] int getExperience() const noexcept;
-    [[nodiscard]] int getExperienceToNextLevel() const noexcept;
-    [[nodiscard]] float getFacingAngleDegrees() const noexcept;
-    [[nodiscard]] int getUpgradeCost() const noexcept;
-    [[nodiscard]] TargetingMode getTargetingMode() const noexcept;
-    [[nodiscard]] const char* getTargetingModeLabel() const noexcept;
+     float getX() const noexcept;
+     float getY() const noexcept;
+     const TowerStats& getStats() const noexcept;
+     float getRange() const noexcept;
+     int getDamage() const noexcept;
+     float getAttackSpeed() const noexcept;
+     float getRotationSpeed() const noexcept;
+     float getProjectileSpeed() const noexcept;
+     int getLevel() const noexcept;
+     int getExperience() const noexcept;
+     int getExperienceToNextLevel() const noexcept;
+     float getFacingAngleDegrees() const noexcept;
+     int getUpgradeCost() const noexcept;
+     TargetingMode getTargetingMode() const noexcept;
+     const char* getTargetingModeLabel() const noexcept;
     void cycleTargetingMode() noexcept;
     void addExperience(int amount) noexcept;
     virtual void upgrade();
@@ -62,7 +62,7 @@ protected:
     virtual bool peutCibler(const Enemy& enemy) const noexcept;
 
     // va chercher un ennemi vivant dans la portee de la tour.
-    [[nodiscard]] std::shared_ptr<Enemy> trouverCible(std::vector<std::shared_ptr<Enemy>>& enemies) const;
+     std::shared_ptr<Enemy> trouverCible(std::vector<std::shared_ptr<Enemy>>& enemies) const;
     void tirerProjectile(
         std::vector<std::unique_ptr<Projectile>>& projectiles,
         const std::shared_ptr<Enemy>& cible,
@@ -71,7 +71,7 @@ protected:
 
     //logic du cooldown entre deux attaques.
     void avancerCooldown(float deltaTime) noexcept;
-    [[nodiscard]] bool cooldownPret() const noexcept;
+     bool cooldownPret() const noexcept;
     void resetCooldown() noexcept;
 
 private:
@@ -89,7 +89,7 @@ private:
     float angle_ = 0.0f;
     TargetingMode targetingMode_ = TargetingMode::Nearest;
 
-    [[nodiscard]] float intervalleAttaqueSecondes() const noexcept;
+     float intervalleAttaqueSecondes() const noexcept;
     void appliquerBonusNiveau(float multiplicateurDegats, float multiplicateurPortee, float multiplicateurAttackSpeed, float multiplicateurProjectileSpeed) noexcept;
     void appliquerBonusPalierSiNecessaire() noexcept;
     static bool estPalierMajeur(int level) noexcept;

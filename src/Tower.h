@@ -34,27 +34,27 @@ public:
         std::vector<std::unique_ptr<Enemy>>& enemies,
         std::vector<std::unique_ptr<Projectile>>& projectiles) = 0;
 
-    [[nodiscard]] float getX() const noexcept;
-    [[nodiscard]] float getY() const noexcept;
-    [[nodiscard]] const TowerStats& getStats() const noexcept;
-    [[nodiscard]] float getRange() const noexcept;
-    [[nodiscard]] int getDamage() const noexcept;
-    [[nodiscard]] float getAttackSpeed() const noexcept;
-    [[nodiscard]] float getRotationSpeed() const noexcept;
-    [[nodiscard]] float getProjectileSpeed() const noexcept;
-    [[nodiscard]] int getLevel() const noexcept;
+     float getX() const noexcept;
+     float getY() const noexcept;
+     const TowerStats& getStats() const noexcept;
+     float getRange() const noexcept;
+     int getDamage() const noexcept;
+     float getAttackSpeed() const noexcept;
+     float getRotationSpeed() const noexcept;
+     float getProjectileSpeed() const noexcept;
+     int getLevel() const noexcept;
     virtual void upgrade();
 
 protected:
     virtual bool peutCibler(const Enemy& enemy) const noexcept;
 
     // va chercher un ennemi vivant dans la portee de la tour.
-    [[nodiscard]] Enemy* trouverCible(std::vector<std::unique_ptr<Enemy>>& enemies) const;
+     Enemy* trouverCible(std::vector<std::unique_ptr<Enemy>>& enemies) const;
     void tirerProjectile(std::vector<std::unique_ptr<Projectile>>& projectiles, Enemy* cible, float seuilCollision = 10.0f) const;
 
     //logic du cooldown entre deux attaques.
     void avancerCooldown(float deltaTime) noexcept;
-    [[nodiscard]] bool cooldownPret() const noexcept;
+     bool cooldownPret() const noexcept;
     void resetCooldown() noexcept;
 
 private:
@@ -67,5 +67,5 @@ private:
     float tempsDepuisDerniereAttaque_ = 0.0f;
     int level_ = 1;
 
-    [[nodiscard]] float intervalleAttaqueSecondes() const noexcept;
+     float intervalleAttaqueSecondes() const noexcept;
 };

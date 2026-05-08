@@ -10,12 +10,12 @@ public:
 
     void update(float deltaTime);
 
-    [[nodiscard]] float getX() const noexcept;
-    [[nodiscard]] float getY() const noexcept;
-    [[nodiscard]] float getVitesse() const noexcept;
-    [[nodiscard]] int getDamage() const noexcept;
-    [[nodiscard]] bool estActif() const noexcept;
-    [[nodiscard]] std::shared_ptr<Enemy> getCible() const noexcept;
+     float getX() const noexcept;
+     float getY() const noexcept;
+     float getVitesse() const noexcept;
+     int getDamage() const noexcept;
+     bool estActif() const noexcept;
+     std::shared_ptr<Enemy> getCible() const noexcept;
     void desactiver() noexcept;
 
 private:

@@ -73,7 +73,7 @@ private:
     using RendererPtr = std::unique_ptr<SDL_Renderer, SDLRendererDeleter>;
 
     bool processEvents();
-    [[nodiscard]] bool handleInput(const SDL_KeyboardEvent& keyEvent);
+     bool handleInput(const SDL_KeyboardEvent& keyEvent);
     void update(float deltaTime);
     void render();
     void loadLevel(int level);
@@ -87,17 +87,17 @@ private:
     void mettreAJourToursEtProjectiles(float deltaTime);
     void nettoyerProjectilesInactifs();
     void nettoyerEnnemisMortsEtRecompenses();
-    [[nodiscard]] bool verifierTransitionsFinPartie();
+     bool verifierTransitionsFinPartie();
     void PlacementTrouSouris(int sourisX, int sourisY);
     void PlacementTrouClavier();
     int caseContientTour(int colonne, int ligne) const;
-    [[nodiscard]] SDL_Rect calculerZoneShop() const;
-    [[nodiscard]] std::array<SDL_Rect, 5> calculerCasesAchatTours() const;
-    [[nodiscard]] SDL_Rect calculerBoutonUpgrade() const;
-    [[nodiscard]] bool pointDansRectangle(int x, int y, const SDL_Rect& rectangle) const;
-    [[nodiscard]] bool convertirSourisEnCase(int sourisX, int sourisY, int& colonne, int& ligne) const;
-    [[nodiscard]] bool caseBuildableLibre(int colonne, int ligne) const;
-    [[nodiscard]] int indexTourDepuisPointEcran(int sourisX, int sourisY) const;
+     SDL_Rect calculerZoneShop() const;
+     std::array<SDL_Rect, 5> calculerCasesAchatTours() const;
+     SDL_Rect calculerBoutonUpgrade() const;
+     bool pointDansRectangle(int x, int y, const SDL_Rect& rectangle) const;
+     bool convertirSourisEnCase(int sourisX, int sourisY, int& colonne, int& ligne) const;
+     bool caseBuildableLibre(int colonne, int ligne) const;
+     int indexTourDepuisPointEcran(int sourisX, int sourisY) const;
     void renderGrilleEtSelection(int origineX, int origineY, int nbColonnes, int nbLignes);
     void renderPreviewPlacement(int origineX, int origineY);
     void renderTours(int origineX, int origineY);
