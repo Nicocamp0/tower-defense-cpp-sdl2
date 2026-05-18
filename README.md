@@ -9,6 +9,12 @@ Projet de tower defense "light" inspire de Infinitodes 2.
 - Placement/upgrade de tours avec economie.
 - Types d'ennemis et de tours differencies.
 - Code moderne (STL, classes, polymorphisme, smart pointers).
+  
+## Preview
+
+<p align="center">
+  <img src="./images/demo.png" width="800"/>
+</p>
 
 ## Build
 
